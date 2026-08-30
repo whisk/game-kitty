@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Kitty Runner vs Dino Runner</title>
+  <style>
+    body {
+      font-family: system-ui, -apple-system, sans-serif;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      min-height: 100vh;
+      margin: 0;
+      background-color: #f8f9fa;
+      color: #202124;
+    }
+    h1 {
+      margin-bottom: 40px;
+    }
+    .card-container {
+      display: flex;
+      gap: 20px;
+      flex-wrap: wrap;
+      justify-content: center;
+    }
+    .card {
+      background: white;
+      border-radius: 8px;
+      box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+      padding: 30px;
+      text-align: center;
+      text-decoration: none;
+      color: inherit;
+      width: 250px;
+      transition: transform 0.2s, box-shadow 0.2s;
+    }
+    .card:hover {
+      transform: translateY(-5px);
+      box-shadow: 0 8px 15px rgba(0,0,0,0.1);
+    }
+    .card h2 {
+      margin-top: 0;
+    }
+    .card p {
+      color: #5f6368;
+    }
+  </style>
+</head>
+<body>
+  <h1>Choose Your Runner</h1>
+  <div class="card-container">
+    <a href="original/" class="card">
+      <h2>🦖 Original Dino</h2>
+      <p>The classic, unmodified Chromium T-Rex game.</p>
+    </a>
+    <a href="kitty/" class="card">
+      <h2>🐱 Kitty Runner</h2>
+      <p>The exact same engine, but with a pixel-art kitten.</p>
+    </a>
+  </div>
+</body>
+</html>
