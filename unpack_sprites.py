@@ -8,9 +8,10 @@ def unpack_sprites(scale):
         return
 
     img = Image.open(filename)
+    os.makedirs("kitty/frames", exist_ok=True)
     
-    base_x = 848 if scale == 1 else 1696
-    base_y = 2 if scale == 1 else 4
+    base_x = 848 if scale == 1 else 1678
+    base_y = 2
     
     # width and height of standing frames
     w = 44 * scale

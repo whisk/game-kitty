@@ -1,14 +1,11 @@
 {
   "name": "game-kitty",
   "version": "1.0.0",
-  "description": "",
-  "main": "index.js",
+  "description": "Chromium Dino Runner powered by a pixel-art kitten",
   "scripts": {
-    "test": "echo \"Error: no test specified\" && exit 1"
+    "build": "node build.js"
   },
-  "keywords": [],
-  "author": "",
-  "license": "ISC",
+  "license": "BSD-3-Clause",
   "type": "commonjs",
   "devDependencies": {
     "esbuild": "^0.28.2",

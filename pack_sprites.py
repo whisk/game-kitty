@@ -11,8 +11,8 @@ def pack_sprites(scale):
     # create a copy to draw on
     img = img.convert("RGBA")
     
-    base_x = 848 if scale == 1 else 1696
-    base_y = 2 if scale == 1 else 4
+    base_x = 848 if scale == 1 else 1678
+    base_y = 2
     
     w = 44 * scale
     h = 47 * scale
@@ -27,6 +27,31 @@ def pack_sprites(scale):
         'ducking_1': (base_x + 264 * scale, base_y, duck_w, h),
         'ducking_2': (base_x + 323 * scale, base_y, duck_w, h)
     }
+
+    # Clear unused T-Rex slot (+176 * scale, between running_2 and crashed)
+    unused_slot = (base_x + 176 * scale, base_y)
+    img.paste(Image.new("RGBA", (w, h), (0, 0, 0, 0)), unused_slot)
+
+    # Replace far-left static offline icon slot with standing/jumping frame (plus ground dashes)
+    icon_x = 40 if scale == 1 else 76
+    icon_y = 2
+    img.paste(Image.new("RGBA", (w, h), (0, 0, 0, 0)), (icon_x, icon_y))
+    jumping_file = f"kitty/frames/jumping_{scale}x.png"
+    if os.path.exists(jumping_file):
+        icon_img = Image.open(jumping_file).convert("RGBA")
+        if icon_img.size == (w, h):
+            ground = Image.new("RGBA", (w, h), (0, 0, 0, 0))
+            for gx in range(0, 8 * scale):
+                for gy in range(39 * scale, 40 * scale):
+                    ground.putpixel((gx, gy), (83, 83, 83, 255))
+            for gx in range(28 * scale, 43 * scale):
+                for gy in range(39 * scale, 40 * scale):
+                    ground.putpixel((gx, gy), (83, 83, 83, 255))
+            for gx in range(0, 4 * scale):
+                for gy in range(45 * scale, 46 * scale):
+                    ground.putpixel((gx, gy), (83, 83, 83, 255))
+            img.paste(ground, (icon_x, icon_y), ground)
+            img.paste(icon_img, (icon_x, icon_y), icon_img)
     
     for name, (x, y, fw, fh) in frames.items():
         frame_file = f"kitty/frames/{name}_{scale}x.png"
