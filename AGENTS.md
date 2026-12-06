@@ -63,6 +63,8 @@ Additionally, the sprite sheets contain a static offline icon on the far left (`
    - `style.css` scopes OS dark-mode canvas inversion (`.offline .runner-canvas`) and 700-point night-mode inversion (`.offline.inverted`) under `.offline`, while `Runner.invert()` toggles `.inverted` on `<html>`. Adding `class="offline"` to `<html>` in `kitty/index.html` and `original/index.html` enables dark-mode and night-mode CSS color inversion.
 4. **Sound Effects**:
    - `<template id="audio-resources">` in both HTML files currently contains empty `data:audio/mpeg;base64,` placeholders (silent standard SFX). Embed Chromium's base64 MP3/WAV clips there if classic jump/hit/score sounds are desired. Procedural Web Audio accessibility cues (`generated_sound_fx.ts`) work when focusing `.runner-container` before starting.
+5. **High-Score Persistence (`localStorage`)**:
+   - `Runner` natively syncs high scores via `window.initializeEasterEggHighScore(score)` and `window.errorPageController` (`trackEasterEgg`, `updateEasterEggHighScore`, `resetEasterEggHighScore`). Both `kitty/index.html` (`kitty-runner-high-score`) and `original/index.html` (`dino-runner-high-score`) wire this hook to `localStorage` with zero engine modifications. Clicking the `HI` score twice on Game Over resets it in `localStorage`.
 
 ---
 

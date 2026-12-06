@@ -27,8 +27,46 @@
   <script src="../dist/bundle.js"></script>
   <script>
     window.addEventListener('load', () => {
+      const HIGH_SCORE_KEY = 'dino-runner-high-score';
+
+      window.errorPageController = {
+        trackEasterEgg() {},
+        updateEasterEggHighScore(highScore) {
+          try {
+            localStorage.setItem(HIGH_SCORE_KEY, String(highScore));
+          } catch (_) {}
+        },
+        resetEasterEggHighScore() {
+          try {
+            localStorage.removeItem(HIGH_SCORE_KEY);
+          } catch (_) {}
+        },
+      };
+
       // The bundle exposed `DinoGame` which has `Runner`
-      const runner = DinoGame.Runner.initializeInstance('.interstitial-wrapper');
+      DinoGame.Runner.initializeInstance('.interstitial-wrapper');
+
+      let savedHighScore = 0;
+      try {
+        const stored = parseInt(localStorage.getItem(HIGH_SCORE_KEY) || '0', 10);
+        if (Number.isFinite(stored) && stored > 0) {
+          savedHighScore = stored;
+        }
+      } catch (_) {}
+
+      const initScore = () => {
+        if (typeof window.initializeEasterEggHighScore === 'function') {
+          window.initializeEasterEggHighScore(savedHighScore);
+        }
+      };
+
+      const spriteId = window.devicePixelRatio > 1 ? 'offline-resources-2x' : 'offline-resources-1x';
+      const spriteImg = document.getElementById(spriteId);
+      if (spriteImg && !spriteImg.complete) {
+        spriteImg.addEventListener('load', initScore, { once: true });
+      } else {
+        initScore();
+      }
     });
   </script>
 </body>
